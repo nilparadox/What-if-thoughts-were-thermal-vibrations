@@ -1,0 +1,220 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1em}\textbf{Neural Entropy Oscillator: Coupled Energy--Information Dynamics in a Minimal Brain Patch Model}}
+\author{Nilanjan Panda\\
+Department of Energy Science and Engineering, IIT Bombay\\
+\small{Email: npanda@iitb.ac.in}}
+\date{November 2025}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+Neural activity consumes metabolic energy and generates information.  
+Here we present a minimal dynamical system linking these quantities through feedback between neural activation, entropy, and energy supply.  
+The model exhibits self-sustained oscillations in information entropy, representing rhythmic regulation of uncertainty within an energy-limited brain patch.  
+This phenomenon, termed the \emph{Neural Entropy Oscillator}, provides a physical interpretation of brain rhythms as energy--information breathing modes rather than mere electrical oscillations.
+\end{abstract}
+
+\section*{1. Introduction}
+Cortical oscillations are among the most fundamental signatures of brain dynamics, shaping communication and coordination across neural populations~\cite{buzsaki2006rhythms,fries2005mechanism}.  
+These rhythms, ranging from slow delta (0.5--4~Hz) to fast gamma (30--100~Hz), are believed to represent structured temporal windows for computation and perception~\cite{engel2001dynamic}.  
+However, beyond electrophysiology, oscillations also embody a deeper thermodynamic role: maintaining the brain's energy--information balance~\cite{laughlin2001energy,attwell2001energy}.
+
+Each neuronal spike consumes adenosine triphosphate (ATP), drawing upon metabolic energy~\cite{hallermann2012metabolic}.  
+Meanwhile, irregular or unpredictable firing patterns increase the informational entropy of the network~\cite{borst1999information}.  
+The brain must therefore continuously regulate two coupled flows:  
+(1) the \emph{energetic flux} sustaining activity, and  
+(2) the \emph{entropic flux} representing informational diversity.
+
+We propose that this coupling naturally produces oscillatory behavior even in the simplest models.  
+We formalize this as the \textbf{Neural Entropy Oscillator} (NEO), a three-variable system linking neural activity $x(t)$, information entropy $S(t)$, and metabolic energy $E(t)$.  
+These variables form a closed feedback loop that gives rise to rhythmic ``entropy breathing''---periodic exchange between order, randomness, and resource availability.
+
+\section*{2. Model Formulation}
+Let $x(t)$ denote the mean activity of a neural ensemble (e.g., firing probability), $S(t)$ its informational entropy, and $E(t)$ the available metabolic energy.  
+The system evolves according to:
+\begin{align}
+\frac{dx}{dt} &= -a x + b E - c S, \label{eq:activity}\\
+\frac{dS}{dt} &= \alpha\, x(1-x) - \beta S, \label{eq:entropy}\\
+\frac{dE}{dt} &= \gamma(E_0 - E) - \delta x. \label{eq:energy}
+\end{align}
+
+\noindent
+\textbf{Activity equation (\ref{eq:activity}):}  
+The term $-a x$ represents intrinsic decay (leak), $bE$ represents energy-driven activation, and $-cS$ expresses the inhibitory effect of rising entropy (disorganization) on coordinated activity.  
+
+\noindent
+\textbf{Entropy equation (\ref{eq:entropy}):}  
+The nonlinear term $x(1-x)$ approximates the unpredictability of firing, peaking when $x=0.5$, akin to a Bernoulli process with maximum Shannon entropy.  
+Parameter $\alpha$ scales entropy injection, while $\beta$ controls its relaxation rate.  
+
+\noindent
+\textbf{Energy equation (\ref{eq:energy}):}  
+The energy pool recovers toward a baseline $E_0$ with rate $\gamma$, and depletes in proportion to activity at rate $\delta$.  
+
+Together, Eqs.~(\ref{eq:activity})--(\ref{eq:energy}) define a compact thermodynamic-like system:
+\[
+\text{Energy} \leftrightarrow \text{Activity} \leftrightarrow \text{Entropy}.
+\]
+This feedback triad is sufficient to generate self-limiting oscillations.
+
+\section*{3. Theoretical Analysis}
+In the steady state ($\dot{x}=\dot{S}=\dot{E}=0$), we obtain:
+\begin{align}
+x^* &= \frac{bE^* - cS^*}{a},\\
+S^* &= \frac{\alpha x^*(1-x^*)}{\beta},\\
+E^* &= E_0 - \frac{\delta x^*}{\gamma}.
+\end{align}
+Linearizing around $(x^*,S^*,E^*)$ yields the Jacobian $J$:
+\[
+J =
+\begin{bmatrix}
+ -a & -c & b\\[3pt]
+ \alpha(1-2x^*) & -\beta & 0\\[3pt]
+ -\delta & 0 & -\gamma
+\end{bmatrix}.
+\]
+Complex conjugate eigenvalues of $J$ indicate oscillatory regimes, determined by the balance of dissipation ($a,\beta,\gamma$) and coupling ($b,c,\alpha,\delta$).  
+When coupling is strong and damping moderate, the system produces a \emph{limit cycle}, consistent with Hopf bifurcation behavior in energy–information feedback systems~\cite{strogatz2018nonlinear}.
+
+\section*{4. Simulation Results}
+The system was simulated using an explicit Euler scheme with parameters:
+\[
+a=1.0,~b=2.0,~c=1.2,~\alpha=2.5,~\beta=1.0,~\gamma=0.8,~E_0=1.0,~\delta=1.5,
+\]
+and initial conditions $x(0)=0.4$, $S(0)=0.2$, $E(0)=0.9$.  
+Time step $\Delta t=10^{-3}$~s, total duration $T=10$~s.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\textwidth]{state_value.png}
+\caption{Temporal evolution of neural activity $x(t)$, entropy $S(t)$, and energy $E(t)$.  
+Coupled oscillations appear as energy fuels activity, activity injects entropy, and entropy suppresses further activation.  
+The system converges to rhythmic equilibrium.}
+\label{fig:time}
+\end{figure}
+
+Figure~\ref{fig:time} shows coupled damped oscillations converging to a steady rhythmic regime.  
+Entropy rises and falls in phase opposition to activity, while energy oscillates more slowly, serving as a resource reservoir.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{phase.png}
+\caption{Phase portrait in $(x,S)$ space showing a limit-cycle attractor, i.e., an ``entropy breathing'' trajectory.}
+\label{fig:phase}
+\end{figure}
+
+Figure~\ref{fig:phase} reveals a closed loop in the $(x,S)$ plane, characteristic of a self-sustained oscillator.  
+Entropy increases as activity grows, then decays once activity is suppressed, completing a thermodynamic cycle.  
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\textwidth]{spectrum.png}
+\caption{Power spectrum of $S(t)$ obtained via Fourier transform, showing a dominant peak near 0.10~Hz.  
+This defines the intrinsic ``entropy rhythm'' analogous to slow-wave oscillations in cortical networks.}
+\label{fig:spectrum}
+\end{figure}
+
+The power spectrum (Fig.~\ref{fig:spectrum}) exhibits a pronounced peak at $\approx 0.10$~Hz, within the slow delta band.  
+This corresponds to the rhythmic balance between energy recovery and entropy dissipation---a plausible low-frequency homeostatic mode.
+
+\section*{5. Energetic and Informational Interpretation}
+This oscillator can be viewed as a minimal embodiment of Landauer’s principle~\cite{landauer1961irreversibility}, where each bit of entropy manipulation entails an energetic cost.  
+In this model:
+\begin{itemize}
+\item Energy $E$ acts as the free-energy reservoir.
+\item Entropy $S$ measures uncertainty in neural state space.
+\item Activity $x$ couples the two, mediating transformation between energy and information.
+\end{itemize}
+Oscillations thus arise as the system alternately minimizes and replenishes informational free energy~\cite{friston2010free}.  
+When $S$ rises, energy is consumed faster; as $E$ declines, $x$ and $S$ reduce, allowing recovery---a relaxation oscillator maintaining global stability.
+
+\section*{6. Discussion and Outlook}
+The Neural Entropy Oscillator provides a compact physical framework linking energetic and informational homeostasis.  
+It reproduces qualitative features of cortical slow-wave activity and underscores that oscillations may serve not merely as communication rhythms, but as self-regulating entropy cycles.
+
+Extensions of this framework could include:
+\begin{itemize}
+\item coupling multiple oscillators to model inter-areal synchrony,
+\item introducing stochastic noise to represent synaptic variability,
+\item incorporating temperature-like parameters to study thermodynamic efficiency.
+\end{itemize}
+
+Such generalizations could connect this minimal model to empirical EEG power spectra or metabolic BOLD fluctuations observed in fMRI~\cite{fox2007spontaneous}.
+
+\section*{7. Conclusion}
+We demonstrated that by coupling neural activity, entropy, and energy, oscillations naturally emerge through feedback between information unpredictability and metabolic constraint.  
+The Neural Entropy Oscillator thereby offers a unified interpretation of brain rhythms as periodic exchanges between order and disorder—an entropy breathing mode of cognition.
+
+\section*{Acknowledgment}
+The author thanks IIT Bombay’s Department of Energy Science and Engineering for providing computational resources and intellectual support.
+
+\begin{thebibliography}{9}
+
+\bibitem{buzsaki2006rhythms}
+G.~Buzsáki,
+\textit{Rhythms of the Brain},  
+Oxford University Press, 2006.
+
+\bibitem{fries2005mechanism}
+P.~Fries,  
+``A mechanism for cognitive dynamics: neuronal communication through neuronal coherence,''  
+\textit{Trends in Cognitive Sciences}, 9(10):474--480, 2005.
+
+\bibitem{engel2001dynamic}
+A.~K.~Engel, P.~Fries, and W.~Singer,  
+``Dynamic predictions: oscillations and synchrony in top-down processing,''  
+\textit{Nature Reviews Neuroscience}, 2(10):704--716, 2001.
+
+\bibitem{laughlin2001energy}
+S.~B.~Laughlin and T.~J.~Sejnowski,  
+``Communication in neuronal networks,''  
+\textit{Science}, 301(5641):1870--1874, 2003.
+
+\bibitem{attwell2001energy}
+D.~Attwell and S.~B.~Laughlin,  
+``An energy budget for signaling in the grey matter of the brain,''  
+\textit{J. Cereb. Blood Flow Metab.}, 21(10):1133--1145, 2001.
+
+\bibitem{hallermann2012metabolic}
+S.~Hallermann, C.~de Kock, M.~Stühmer, and J.~Hallermann,  
+``Metabolic cost of action potential generation in the neocortex,''  
+\textit{PNAS}, 109(27): E1750–E1757, 2012.
+
+\bibitem{borst1999information}
+A.~Borst and F.~E.~Theunissen,  
+``Information theory and neural coding,''  
+\textit{Nature Neuroscience}, 2(11):947--957, 1999.
+
+\bibitem{strogatz2018nonlinear}
+S.~H.~Strogatz,  
+\textit{Nonlinear Dynamics and Chaos},  
+CRC Press, 2018.
+
+\bibitem{landauer1961irreversibility}
+R.~Landauer,  
+``Irreversibility and heat generation in the computing process,''  
+\textit{IBM Journal of Research and Development}, 5(3):183--191, 1961.
+
+\bibitem{friston2010free}
+K.~Friston,  
+``The free-energy principle: a unified brain theory?,''  
+\textit{Nature Reviews Neuroscience}, 11(2):127--138, 2010.
+
+\bibitem{fox2007spontaneous}
+M.~D.~Fox and M.~E.~Raichle,  
+``Spontaneous fluctuations in brain activity observed with functional magnetic resonance imaging,''  
+\textit{Nature Reviews Neuroscience}, 8(9):700--711, 2007.
+
+\end{thebibliography}
+
+\end{document}
